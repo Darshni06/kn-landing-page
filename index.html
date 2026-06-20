@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>School Management Hub</title>
+<link rel="icon" type="image/png" href="logo.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:#02030f;
+  color:#e2e8f0;
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+}
+
+/* CUSTOM CURSOR — desktop only */
+@media(pointer:fine){
+  body{cursor:none}
+  #cursor,#cursor-ring{display:block}
+}
+#cursor{
+  display:none;position:fixed;width:12px;height:12px;
+  background:#a78bfa;border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transition:transform 0.15s,opacity 0.15s;
+  mix-blend-mode:screen;
+}
+#cursor-ring{
+  display:none;position:fixed;width:36px;height:36px;
+  border:1px solid rgba(167,139,250,0.4);
+  border-radius:50%;pointer-events:none;z-index:9998;
+  transition:transform 0.3s cubic-bezier(.22,.68,0,1.2),opacity 0.3s;
+}
+
+/* STAR CANVAS */
+#starfield{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* NEBULA */
+.nebula{position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0}
+.neb1{width:700px;height:700px;background:radial-gradient(circle,rgba(76,29,149,0.35),transparent 70%);top:-200px;left:-200px;animation:drift1 20s ease-in-out infinite alternate}
+.neb2{width:600px;height:600px;background:radial-gradient(circle,rgba(109,40,217,0.2),transparent 70%);bottom:-150px;right:-100px;animation:drift2 25s ease-in-out infinite alternate}
+.neb3{width:500px;height:500px;background:radial-gradient(circle,rgba(192,38,211,0.15),transparent 70%);top:30%;left:40%;animation:drift3 18s ease-in-out infinite alternate}
+.neb4{width:400px;height:400px;background:radial-gradient(circle,rgba(29,78,216,0.2),transparent 70%);top:60%;left:10%;animation:drift1 22s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,40px) scale(1.1)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1)}to{transform:translate(-40px,60px) scale(1.15)}}
+@keyframes drift3{from{transform:translate(0,0)}to{transform:translate(30px,-50px)}}
+
+/* GRID */
+.grid-overlay{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(139,92,246,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,0.06) 1px,transparent 1px);
+  background-size:80px 80px;
+}
+.grid-overlay::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 40%,rgba(2,3,15,0.8) 100%)}
+
+/* SCANLINES */
+.scanlines{position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200}
+.nav-inner{
+  max-width:1200px;margin:0 auto;padding:16px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:rgba(2,3,15,0.6);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(139,92,246,0.2);
+}
+.logo{
+  font-family:'Orbitron',monospace;font-size:13px;font-weight:700;
+  color:#a78bfa;letter-spacing:0.12em;
+  display:flex;align-items:center;gap:10px;white-space:nowrap;
+}
+.logo-hex{
+  width:32px;height:32px;flex-shrink:0;
+  background:linear-gradient(135deg,#7c3aed,#c026d3);
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;animation:hex-spin 8s linear infinite;
+}
+@keyframes hex-spin{to{filter:hue-rotate(360deg)}}
+.nav-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+.nav-status{display:flex;align-items:center;gap:8px;font-size:11px;color:#94a3b8;letter-spacing:0.05em;white-space:nowrap}
+.status-dot{
+  width:8px;height:8px;border-radius:50%;flex-shrink:0;
+  background:#22d3ee;box-shadow:0 0 8px #22d3ee,0 0 16px #22d3ee;
+  animation:status-pulse 2s ease infinite;
+}
+.nav-status-text{display:none}
+@media(min-width:480px){.nav-status-text{display:inline}}
+@keyframes status-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.6;transform:scale(0.8)}}
+
+/* HERO */
+.hero{
+  position:relative;z-index:10;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:110px 20px 70px;
+}
+.hero-tag{
+  font-family:'Orbitron',monospace;font-size:10px;letter-spacing:0.2em;
+  color:#22d3ee;text-transform:uppercase;margin-bottom:20px;
+  opacity:0;animation:fadein 0.8s 0.3s ease both;
+  display:flex;align-items:center;gap:10px;
+}
+.hero-tag::before,.hero-tag::after{content:'';flex:1;max-width:50px;height:1px;background:linear-gradient(to right,transparent,#22d3ee)}
+.hero-tag::after{background:linear-gradient(to left,transparent,#22d3ee)}
+.hero-title{
+  font-family:'Orbitron',monospace;font-size:clamp(32px,8vw,90px);
+  font-weight:900;line-height:1;letter-spacing:-0.02em;margin-bottom:8px;
+  opacity:0;animation:fadein 0.8s 0.5s ease both;
+}
+.hero-title .line1{
+  display:block;
+  background:linear-gradient(135deg,#fff 0%,#c4b5fd 40%,#a78bfa 60%,#7c3aed 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 30px rgba(167,139,250,0.4));
+}
+.hero-title .line2{
+  display:block;
+  background:linear-gradient(135deg,#22d3ee,#818cf8,#c026d3);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  font-size:0.6em;margin-top:4px;
+  filter:drop-shadow(0 0 20px rgba(34,211,238,0.3));
+}
+.glitch{position:relative;animation:glitch-main 6s infinite}
+.glitch::before,.glitch::after{
+  content:attr(data-text);position:absolute;top:0;left:0;right:0;
+  background:linear-gradient(135deg,#fff 0%,#c4b5fd 40%,#a78bfa 60%,#7c3aed 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.glitch::before{animation:glitch-1 6s infinite;clip-path:polygon(0 0,100% 0,100% 33%,0 33%)}
+.glitch::after{animation:glitch-2 6s infinite;clip-path:polygon(0 67%,100% 67%,100% 100%,0 100%)}
+@keyframes glitch-main{0%,90%,100%{transform:translate(0)}91%{transform:translate(-2px,1px)}93%{transform:translate(2px,-1px)}95%{transform:translate(-1px,2px)}}
+@keyframes glitch-1{0%,90%,100%{transform:translate(0);opacity:0}91%{transform:translate(3px,0);opacity:0.8}93%{transform:translate(-3px,0);opacity:0.8}95%{transform:translate(0);opacity:0}}
+@keyframes glitch-2{0%,90%,100%{transform:translate(0);opacity:0}91%{transform:translate(-3px,0);opacity:0.8;filter:hue-rotate(90deg)}93%{transform:translate(3px,0);opacity:0.8}95%{transform:translate(0);opacity:0}}
+.hero-sub{
+  font-size:clamp(14px,2vw,17px);color:#94a3b8;max-width:500px;line-height:1.7;
+  margin:18px auto 40px;opacity:0;animation:fadein 0.8s 0.7s ease both;
+}
+
+/* COUNTER STRIP */
+.counter-strip{
+  display:flex;flex-wrap:wrap;justify-content:center;
+  border:1px solid rgba(139,92,246,0.3);border-radius:12px;overflow:hidden;
+  opacity:0;animation:fadein 0.8s 0.9s ease both;
+  margin-bottom:48px;
+  background:rgba(2,3,15,0.6);backdrop-filter:blur(12px);
+  width:100%;max-width:560px;
+}
+.counter-item{
+  padding:16px 28px;text-align:center;flex:1 1 120px;
+  border-right:1px solid rgba(139,92,246,0.2);
+  border-bottom:1px solid rgba(139,92,246,0.1);
+  position:relative;
+}
+.counter-item:last-child{border-right:none}
+.counter-item::before{
+  content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:40%;height:2px;background:linear-gradient(to right,transparent,#7c3aed,transparent);
+}
+.counter-num{font-family:'Orbitron',monospace;font-size:clamp(20px,4vw,28px);font-weight:700;color:#a78bfa;text-shadow:0 0 20px rgba(167,139,250,0.5)}
+.counter-label{font-size:10px;color:#64748b;letter-spacing:0.1em;text-transform:uppercase;margin-top:4px}
+
+/* SCROLL CTA */
+.scroll-cta{display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fadein 0.8s 1.1s ease both}
+.scroll-cta span{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#475569}
+.scroll-mouse{width:24px;height:38px;border:2px solid rgba(139,92,246,0.4);border-radius:12px;position:relative;display:flex;justify-content:center;padding-top:6px}
+.scroll-mouse::after{content:'';width:4px;height:8px;background:#a78bfa;border-radius:2px;animation:scroll-dot 2s ease infinite}
+@keyframes scroll-dot{0%{transform:translateY(0);opacity:1}100%{transform:translateY(12px);opacity:0}}
+
+/* PROJECTS */
+.projects{position:relative;z-index:10;padding:60px 20px 100px}
+.section-head{max-width:1200px;margin:0 auto 48px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.section-head h2{font-family:'Orbitron',monospace;font-size:clamp(18px,3vw,30px);font-weight:700;color:#fff;letter-spacing:0.05em;white-space:nowrap}
+.section-line{flex:1;min-width:40px;height:1px;background:linear-gradient(to right,rgba(139,92,246,0.5),transparent)}
+.section-num{font-family:'Orbitron',monospace;font-size:11px;color:#7c3aed;letter-spacing:0.15em}
+
+/* CARDS GRID */
+.cards{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+
+.card{
+  position:relative;
+  background:rgba(10,8,28,0.8);
+  border:1px solid rgba(139,92,246,0.2);
+  border-radius:20px;overflow:hidden;
+  transition:transform 0.4s cubic-bezier(.22,.68,0,1.2),border-color 0.3s,box-shadow 0.4s;
+  opacity:0;text-decoration:none;color:inherit;
+  display:flex;flex-direction:column;
+  backdrop-filter:blur(20px);
+}
+.card:focus-visible{outline:2px solid #a78bfa;outline-offset:3px}
+.card:nth-child(1){animation:card-rise 0.7s 0.2s ease both}
+.card:nth-child(2){animation:card-rise 0.7s 0.4s ease both}
+.card:nth-child(3){animation:card-rise 0.7s 0.6s ease both}
+@keyframes card-rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--accent-color),transparent);opacity:0;transition:opacity 0.3s;z-index:2}
+.card:hover,.card:focus-visible{transform:translateY(-8px) scale(1.01);border-color:rgba(167,139,250,0.5);box-shadow:0 30px 80px rgba(0,0,0,0.6),0 0 40px rgba(109,40,217,0.2),inset 0 1px 0 rgba(255,255,255,0.05)}
+.card:hover::before,.card:focus-visible::before{opacity:1}
+.card-glow{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 50% 0%,var(--glow-color),transparent 60%);opacity:0;transition:opacity 0.4s}
+.card:hover .card-glow,.card:focus-visible .card-glow{opacity:1}
+
+/* IMAGE BLOCK */
+.card-img{
+  position:relative;height:210px;overflow:hidden;flex-shrink:0;
+  border-bottom:1px solid rgba(139,92,246,0.2);
+  background:#060b1a;
+}
+.card-img img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:top center;
+  display:block;
+  transition:transform 0.6s ease,filter 0.4s;
+  filter:brightness(0.88) saturate(0.95);
+}
+.card:hover .card-img img{transform:scale(1.04);filter:brightness(1) saturate(1.1)}
+
+/* PLACEHOLDER — shown when image is missing */
+.card-img-placeholder{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,rgba(30,20,60,0.95),rgba(10,8,28,1));
+  position:relative;overflow:hidden;
+}
+.card-img-placeholder::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(139,92,246,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,0.08) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+.placeholder-icon{font-size:40px;filter:drop-shadow(0 0 18px var(--accent-color));position:relative;z-index:1}
+.placeholder-url{font-family:'Orbitron',monospace;font-size:9px;letter-spacing:0.1em;color:rgba(167,139,250,0.5);position:relative;z-index:1}
+.placeholder-hint{font-size:10px;color:#334155;position:relative;z-index:1;margin-top:2px}
+
+/* SCAN LINE OVER IMAGE */
+.card-img::after{
+  content:'';position:absolute;top:-100%;left:0;right:0;height:40%;
+  background:linear-gradient(to bottom,transparent,rgba(139,92,246,0.08),transparent);
+  animation:scan 4s ease-in-out infinite;pointer-events:none;z-index:3;
+}
+@keyframes scan{0%{top:-40%}100%{top:140%}}
+
+/* STATUS BAR */
+.card-status{
+  position:absolute;bottom:0;left:0;right:0;padding:8px 14px;
+  background:linear-gradient(to top,rgba(2,3,15,0.95),transparent);
+  display:flex;align-items:center;justify-content:space-between;z-index:4;
+}
+.live-badge{display:flex;align-items:center;gap:6px;font-size:10px;color:#22d3ee;letter-spacing:0.08em;font-family:'Orbitron',monospace}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#22d3ee;box-shadow:0 0 6px #22d3ee,0 0 12px #22d3ee;animation:status-pulse 1.5s ease infinite}
+.card-num-badge{font-family:'Orbitron',monospace;font-size:10px;color:rgba(167,139,250,0.5);letter-spacing:0.1em}
+
+/* CARD BODY */
+.card-body{padding:22px 22px 26px;position:relative;z-index:5;flex:1;display:flex;flex-direction:column}
+.card-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card-icon-wrap{width:44px;height:44px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;border:1px solid rgba(139,92,246,0.2);background:rgba(109,40,217,0.12)}
+.card-title{font-family:'Orbitron',monospace;font-size:15px;font-weight:700;color:#f1f5f9;letter-spacing:0.02em;line-height:1.2;margin-top:4px}
+.card-title small{display:block;font-size:10px;font-weight:400;color:#64748b;letter-spacing:0.1em;margin-top:2px;font-family:'Inter',sans-serif}
+.card-desc{font-size:13px;color:#94a3b8;line-height:1.7;margin-bottom:16px;flex:1}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px}
+.tag{font-size:9px;letter-spacing:0.08em;padding:3px 9px;border-radius:4px;border:1px solid rgba(139,92,246,0.25);color:#a78bfa;background:rgba(109,40,217,0.1);font-family:'Orbitron',monospace}
+
+/* CTA */
+.card-cta{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border:1px solid rgba(139,92,246,0.25);border-radius:10px;background:rgba(109,40,217,0.08);transition:background 0.3s,border-color 0.3s;margin-top:auto}
+.card:hover .card-cta,.card:focus-visible .card-cta{background:rgba(109,40,217,0.2);border-color:rgba(167,139,250,0.5)}
+.cta-text{font-size:12px;font-weight:500;color:#c4b5fd}
+.cta-arrow{width:30px;height:30px;border-radius:8px;background:rgba(124,58,237,0.3);display:flex;align-items:center;justify-content:center;transition:background 0.2s,transform 0.2s;color:#a78bfa;font-size:15px}
+.card:hover .cta-arrow,.card:focus-visible .cta-arrow{background:rgba(124,58,237,0.6);transform:translate(2px,-2px)}
+
+/* FOOTER */
+footer{position:relative;z-index:10;border-top:1px solid rgba(139,92,246,0.15);padding:40px 24px;text-align:center}
+.footer-logo{font-family:'Orbitron',monospace;font-size:13px;letter-spacing:0.2em;color:#7c3aed;margin-bottom:10px}
+footer p{font-size:12px;color:#475569}
+footer span{color:#a78bfa}
+
+@keyframes fadein{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}}
+
+.nav-links { display:flex; gap:16px; margin-left:16px; }
+.nav-link {
+  font-size:11px; color:#94a3b8; text-decoration:none;
+  letter-spacing:0.05em; padding:4px 0;
+  border-bottom:1px solid transparent;
+  transition:color 0.2s, border-color 0.2s;
+  white-space:nowrap;
+}
+.nav-link:hover { color:#a78bfa; border-bottom-color:#a78bfa; }
+@media(max-width:768px) { .nav-links { display:none; } }
+
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<canvas id="starfield"></canvas>
+<div class="nebula neb1"></div>
+<div class="nebula neb2"></div>
+<div class="nebula neb3"></div>
+<div class="nebula neb4"></div>
+<div class="grid-overlay"></div>
+<div class="scanlines"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <img src="logo.png" alt="Logo" style="width:32px;height:32px;object-fit:contain;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%)"/>
+      SCHOOL MANAGEMENT HUB
+    </div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#card-1" class="nav-link">School Website</a>
+      <a href="#card-2" class="nav-link">Stock Management</a>
+      <a href="#card-3" class="nav-link">Class Observations</a>
+    </div>
+    <div class="nav-status">
+      <div class="status-dot"></div>
+      <span class="nav-status-text">ALL SYSTEMS OPERATIONAL</span>
+    </div>
+  </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">Darshni's </div>
+  <h1 class="hero-title">
+    <span class="line1 glitch" data-text="SCHOOL MANAGEMENT HUB">SCHOOL MANAGEMENT HUB</span>
+    <span class="line2"></span>
+  </h1>
+  <p class="hero-sub">Three powerful applications. One unified digital ecosystem built entirely for Kamala Niketan Montessori School.</p>
+  <div class="counter-strip">
+    <div class="counter-item"><div class="counter-num">3</div><div class="counter-label">Applications</div></div>
+    <div class="counter-item"><div class="counter-num">100%</div><div class="counter-label">Uptime</div></div>
+    <div class="counter-item"><div class="counter-num">Full</div><div class="counter-label">Stack</div></div>
+    <div class="counter-item"><div class="counter-num">Live</div><div class="counter-label">Production</div></div>
+  </div>
+  <div class="scroll-cta">
+    <span>Explore Systems</span>
+    <div class="scroll-mouse"></div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="section-head">
+    <span class="section-num">// 01</span>
+    <h2>DEPLOYED SYSTEMS</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="cards">
+
+    <!-- CARD 1 -->
+    <a class="card" id="card-1" href="https://knms-checklist.vercel.app/" target="_blank" rel="noopener"
+       style="--accent-color:#7c3aed;--glow-color:rgba(124,58,237,0.12)">
+      <div class="card-glow"></div>
+      <div class="card-img" id="img-wrap-1">
+        <img src="school-website.png" alt="KNMS Student Progress Tracker"
+             onload="this.style.opacity=1"
+             onerror="this.parentElement.innerHTML=`
+               <div class='card-img-placeholder'>
+                 <div class='placeholder-icon'>🌐</div>
+                 <div class='placeholder-url'>knms-checklist.vercel.app</div>
+                 <div class='placeholder-hint'>Add school-website.png to folder</div>
+               </div>` + document.getElementById('status-1').outerHTML"
+             style="opacity:0;transition:opacity 0.5s"/>
+        <div class="card-status" id="status-1">
+          <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+          <div class="card-num-badge">#01</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-icon-wrap">📈</div>
+          <div>
+            <div class="card-title">KNMS Student Progress Tracker<small>PROGRESS TRACKER</small></div>
+          </div>
+        </div>
+        <p class="card-desc">Centralized portal for tracking, monitoring, and managing the academic progress, performance, and overall learning journey of students.</p>
+        <div class="card-tags">
+          <span class="tag">Vercel</span><span class="tag">React.js</span><span class="tag">Supabase - PostgreSQL</span>
+        </div>
+        <div class="card-cta"><span class="cta-text">Launch Application</span><div class="cta-arrow">↗</div></div>
+      </div>
+    </a>
+
+    <!-- CARD 2 -->
+    <a class="card" id="card-2" href="https://knms-stock.vercel.app/" target="_blank" rel="noopener"
+       style="--accent-color:#c026d3;--glow-color:rgba(192,38,211,0.12)">
+      <div class="card-glow"></div>
+      <div class="card-img" id="img-wrap-2">
+        <img src="stock-management.png" alt="Stock Management System"
+             onload="this.style.opacity=1"
+             onerror="this.parentElement.innerHTML=`
+               <div class='card-img-placeholder'>
+                 <div class='placeholder-icon'>📦</div>
+                 <div class='placeholder-url'>knms-stock.vercel.app</div>
+                 <div class='placeholder-hint'>Add stock-management.png to folder</div>
+               </div>` + document.getElementById('status-2').outerHTML"
+             style="opacity:0;transition:opacity 0.5s"/>
+        <div class="card-status" id="status-2">
+          <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+          <div class="card-num-badge">#02</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-icon-wrap">📦</div>
+          <div>
+            <div class="card-title">KNMS Stock Management System<small>INVENTORY SYSTEM</small></div>
+          </div>
+        </div>
+        <p class="card-desc">Internal inventory management system for tracking and controlling school stock with real-time updates, role-based access, and streamlined inventory operations across departments.</p>
+        <div class="card-tags">
+          <span class="tag">Realtime</span><span class="tag">React.js</span><span class="tag">Firebase</span>
+        </div>
+        <div class="card-cta"><span class="cta-text">Launch Application</span><div class="cta-arrow">↗</div></div>
+      </div>
+    </a>
+
+    <!-- CARD 3 -->
+    <a class="card" id="card-3" href="https://class-observation.vercel.app/admin/observations" target="_blank" rel="noopener"
+       style="--accent-color:#0891b2;--glow-color:rgba(8,145,178,0.12)">
+      <div class="card-glow"></div>
+      <div class="card-img" id="img-wrap-3">
+        <img src="class-observation.png" alt="Class Observation System"
+             onload="this.style.opacity=1"
+             onerror="this.parentElement.innerHTML=`
+               <div class='card-img-placeholder'>
+                 <div class='placeholder-icon'>📋</div>
+                 <div class='placeholder-url'>class-observation.vercel.app</div>
+                 <div class='placeholder-hint'>Add class-observation.png to folder</div>
+               </div>` + document.getElementById('status-3').outerHTML"
+             style="opacity:0;transition:opacity 0.5s"/>
+        <div class="card-status" id="status-3">
+          <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+          <div class="card-num-badge">#03</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-icon-wrap">📋</div>
+          <div>
+            <div class="card-title">KNMS Class Observations<small>ACADEMIC QUALITY</small></div>
+          </div>
+        </div>
+        <p class="card-desc">Structured system for recording and reviewing classroom observations with AI generated reports supporting teachers and academic standards.</p>
+        <div class="card-tags">
+          <span class="tag">EdTech</span><span class="tag">React.js</span><span class="tag">Firebase</span>
+        </div>
+        <div class="card-cta"><span class="cta-text">Launch Application</span><div class="cta-arrow">↗</div></div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">// SCHOOL MANAGEMENT HUB</div>
+  <p>Built by Darshni S for <span>Kamala Niketan School</span> - All systems live &amp; running.</p>
+</footer>
+
+<script>
+(function(){
+  const canvas=document.getElementById('starfield'),ctx=canvas.getContext('2d');
+  let W,H,stars=[],shooters=[];
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+  function Star(){this.x=Math.random()*W;this.y=Math.random()*H;this.r=Math.random()*1.6+0.2;this.alpha=Math.random();this.alphaSpeed=(Math.random()*0.008+0.002)*(Math.random()>0.5?1:-1);this.color=Math.random()>0.85?(Math.random()>0.5?'#a78bfa':'#22d3ee'):'#ffffff'}
+  Star.prototype.update=function(){this.alpha+=this.alphaSpeed;if(this.alpha>1||this.alpha<0)this.alphaSpeed*=-1;this.alpha=Math.max(0,Math.min(1,this.alpha))};
+  Star.prototype.draw=function(){ctx.save();ctx.globalAlpha=this.alpha;if(this.r>1.2){ctx.strokeStyle=this.color;ctx.lineWidth=0.4;ctx.globalAlpha=this.alpha*0.5;ctx.beginPath();ctx.moveTo(this.x-this.r*3,this.y);ctx.lineTo(this.x+this.r*3,this.y);ctx.moveTo(this.x,this.y-this.r*3);ctx.lineTo(this.x,this.y+this.r*3);ctx.stroke();ctx.globalAlpha=this.alpha}ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=this.color;if(this.r>1){ctx.shadowBlur=6;ctx.shadowColor=this.color}ctx.fill();ctx.restore()};
+  function Shooter(){this.reset()}
+  Shooter.prototype.reset=function(){this.x=Math.random()*W*0.7;this.y=Math.random()*H*0.4;this.len=Math.random()*200+100;this.speed=Math.random()*8+5;this.angle=Math.PI/5+(Math.random()-0.5)*0.3;this.alpha=0;this.life=0;this.maxLife=Math.floor(Math.random()*60+40);this.color=Math.random()>0.5?'#a78bfa':'#ffffff';this.active=false;this.delay=Math.random()*300};
+  Shooter.prototype.update=function(){if(this.delay>0){this.delay--;return}this.active=true;this.life++;this.x+=Math.cos(this.angle)*this.speed;this.y+=Math.sin(this.angle)*this.speed;if(this.life<15)this.alpha=this.life/15;else if(this.life>this.maxLife-15)this.alpha=(this.maxLife-this.life)/15;if(this.life>=this.maxLife||this.x>W||this.y>H)this.reset()};
+  Shooter.prototype.draw=function(){if(!this.active)return;ctx.save();ctx.globalAlpha=this.alpha*0.9;const g=ctx.createLinearGradient(this.x,this.y,this.x-Math.cos(this.angle)*this.len,this.y-Math.sin(this.angle)*this.len);g.addColorStop(0,this.color);g.addColorStop(1,'transparent');ctx.strokeStyle=g;ctx.lineWidth=1.5;ctx.shadowBlur=10;ctx.shadowColor=this.color;ctx.beginPath();ctx.moveTo(this.x,this.y);ctx.lineTo(this.x-Math.cos(this.angle)*this.len,this.y-Math.sin(this.angle)*this.len);ctx.stroke();ctx.restore()};
+  function init(){stars=[];const c=Math.min(Math.floor(W*H/3000),300);for(let i=0;i<c;i++)stars.push(new Star());shooters=[];for(let i=0;i<6;i++)shooters.push(new Shooter())}
+  function tick(){ctx.clearRect(0,0,W,H);stars.forEach(s=>{s.update();s.draw()});shooters.forEach(s=>{s.update();s.draw()});requestAnimationFrame(tick)}
+  window.addEventListener('resize',()=>{resize();init()});
+  resize();init();tick();
+})();
+</script>
+
+<script>
+(function(){
+  if(!window.matchMedia('(pointer:fine)').matches)return;
+  const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=(mx-6)+'px';cur.style.top=(my-6)+'px'});
+  function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=(rx-18)+'px';ring.style.top=(ry-18)+'px';requestAnimationFrame(animRing)}
+  animRing();
+  document.querySelectorAll('a').forEach(a=>{
+    a.addEventListener('mouseenter',()=>{cur.style.transform='scale(2)';ring.style.transform='scale(1.5)';ring.style.borderColor='rgba(167,139,250,0.8)'});
+    a.addEventListener('mouseleave',()=>{cur.style.transform='scale(1)';ring.style.transform='scale(1)';ring.style.borderColor='rgba(167,139,250,0.4)'});
+  });
+})();
+</script>
+
+</body>
+</html>
