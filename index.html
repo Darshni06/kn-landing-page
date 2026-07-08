@@ -4,8 +4,9 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>School Management Hub</title>
+<meta name="description" content="Integrated Montessori School Management System — unified access point for the Student Progress Tracker, Materials Stock Management, and Class Observation Portal."/>
 <link rel="icon" type="image/png" href="logo.png"/>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -62,9 +63,9 @@ body{
 /* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:200}
 .nav-inner{
-  max-width:1200px;margin:0 auto;padding:16px 24px;
+  max-width:1240px;margin:0 auto;padding:16px 24px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  background:rgba(2,3,15,0.6);backdrop-filter:blur(20px);
+  background:rgba(2,3,15,0.65);backdrop-filter:blur(20px);
   border-bottom:1px solid rgba(139,92,246,0.2);
 }
 .logo{
@@ -80,7 +81,20 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200}
   font-size:13px;animation:hex-spin 8s linear infinite;
 }
 @keyframes hex-spin{to{filter:hue-rotate(360deg)}}
-.nav-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+.nav-right{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:flex-end}
+.nav-links{display:flex;align-items:center;gap:22px}
+.nav-link{
+  font-size:11px;color:#94a3b8;text-decoration:none;letter-spacing:0.08em;
+  padding:5px 0;border-bottom:1px solid transparent;text-transform:uppercase;
+  transition:color 0.25s,border-color 0.25s;white-space:nowrap;position:relative;
+}
+.nav-link:hover,.nav-link:focus-visible{color:#c4b5fd;border-bottom-color:#a78bfa}
+.nav-link.is-page{color:#c4b5fd}
+.nav-link.is-page::before{
+  content:'';position:absolute;left:0;right:0;bottom:-6px;height:1px;
+  background:linear-gradient(to right,#7c3aed,#22d3ee);opacity:0.6;
+}
+@media(max-width:820px){.nav-links{display:none}}
 .nav-status{display:flex;align-items:center;gap:8px;font-size:11px;color:#94a3b8;letter-spacing:0.05em;white-space:nowrap}
 .status-dot{
   width:8px;height:8px;border-radius:50%;flex-shrink:0;
@@ -95,11 +109,11 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200}
 .hero{
   position:relative;z-index:10;min-height:100vh;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:110px 20px 70px;
+  text-align:center;padding:120px 20px 70px;
 }
 .hero-tag{
   font-family:'Orbitron',monospace;font-size:10px;letter-spacing:0.2em;
-  color:#22d3ee;text-transform:uppercase;margin-bottom:20px;
+  color:#22d3ee;text-transform:uppercase;margin-bottom:22px;
   opacity:0;animation:fadein 0.8s 0.3s ease both;
   display:flex;align-items:center;gap:10px;
 }
@@ -107,7 +121,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200}
 .hero-tag::after{background:linear-gradient(to left,transparent,#22d3ee)}
 .hero-title{
   font-family:'Orbitron',monospace;font-size:clamp(32px,8vw,90px);
-  font-weight:900;line-height:1;letter-spacing:-0.02em;margin-bottom:8px;
+  font-weight:900;line-height:1;letter-spacing:-0.02em;margin-bottom:10px;
   opacity:0;animation:fadein 0.8s 0.5s ease both;
 }
 .hero-title .line1{
@@ -135,32 +149,34 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200}
 @keyframes glitch-1{0%,90%,100%{transform:translate(0);opacity:0}91%{transform:translate(3px,0);opacity:0.8}93%{transform:translate(-3px,0);opacity:0.8}95%{transform:translate(0);opacity:0}}
 @keyframes glitch-2{0%,90%,100%{transform:translate(0);opacity:0}91%{transform:translate(-3px,0);opacity:0.8;filter:hue-rotate(90deg)}93%{transform:translate(3px,0);opacity:0.8}95%{transform:translate(0);opacity:0}}
 .hero-sub{
-  font-size:clamp(14px,2vw,17px);color:#94a3b8;max-width:500px;line-height:1.7;
-  margin:18px auto 40px;opacity:0;animation:fadein 0.8s 0.7s ease both;
+  font-size:clamp(14px,2vw,17px);color:#94a3b8;max-width:520px;line-height:1.75;
+  margin:20px auto 44px;opacity:0;animation:fadein 0.8s 0.7s ease both;
 }
 
 /* COUNTER STRIP */
 .counter-strip{
   display:flex;flex-wrap:wrap;justify-content:center;
-  border:1px solid rgba(139,92,246,0.3);border-radius:12px;overflow:hidden;
+  border:1px solid rgba(139,92,246,0.3);border-radius:14px;overflow:hidden;
   opacity:0;animation:fadein 0.8s 0.9s ease both;
-  margin-bottom:48px;
+  margin-bottom:52px;
   background:rgba(2,3,15,0.6);backdrop-filter:blur(12px);
-  width:100%;max-width:560px;
+  width:100%;max-width:580px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.4);
 }
 .counter-item{
-  padding:16px 28px;text-align:center;flex:1 1 120px;
+  padding:18px 28px;text-align:center;flex:1 1 120px;
   border-right:1px solid rgba(139,92,246,0.2);
   border-bottom:1px solid rgba(139,92,246,0.1);
-  position:relative;
+  position:relative;transition:background 0.3s;
 }
+.counter-item:hover{background:rgba(124,58,237,0.06)}
 .counter-item:last-child{border-right:none}
 .counter-item::before{
   content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
   width:40%;height:2px;background:linear-gradient(to right,transparent,#7c3aed,transparent);
 }
 .counter-num{font-family:'Orbitron',monospace;font-size:clamp(20px,4vw,28px);font-weight:700;color:#a78bfa;text-shadow:0 0 20px rgba(167,139,250,0.5)}
-.counter-label{font-size:10px;color:#64748b;letter-spacing:0.1em;text-transform:uppercase;margin-top:4px}
+.counter-label{font-size:10px;color:#64748b;letter-spacing:0.1em;text-transform:uppercase;margin-top:5px}
 
 /* SCROLL CTA */
 .scroll-cta{display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fadein 0.8s 1.1s ease both}
@@ -170,14 +186,15 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200}
 @keyframes scroll-dot{0%{transform:translateY(0);opacity:1}100%{transform:translateY(12px);opacity:0}}
 
 /* PROJECTS */
-.projects{position:relative;z-index:10;padding:60px 20px 100px}
-.section-head{max-width:1200px;margin:0 auto 48px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.projects{position:relative;z-index:10;padding:60px 20px 110px}
+.section-head{max-width:1200px;margin:0 auto 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .section-head h2{font-family:'Orbitron',monospace;font-size:clamp(18px,3vw,30px);font-weight:700;color:#fff;letter-spacing:0.05em;white-space:nowrap}
 .section-line{flex:1;min-width:40px;height:1px;background:linear-gradient(to right,rgba(139,92,246,0.5),transparent)}
 .section-num{font-family:'Orbitron',monospace;font-size:11px;color:#7c3aed;letter-spacing:0.15em}
+.section-sub{max-width:1200px;margin:0 auto 44px;color:#64748b;font-size:13px;letter-spacing:0.02em}
 
 /* CARDS GRID */
-.cards{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cards{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 @media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.cards{grid-template-columns:1fr}}
 
@@ -186,7 +203,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200}
   background:rgba(10,8,28,0.8);
   border:1px solid rgba(139,92,246,0.2);
   border-radius:20px;overflow:hidden;
-  transition:transform 0.4s cubic-bezier(.22,.68,0,1.2),border-color 0.3s,box-shadow 0.4s;
+  transition:transform 0.45s cubic-bezier(.22,.68,0,1.2),border-color 0.3s,box-shadow 0.45s;
   opacity:0;text-decoration:none;color:inherit;
   display:flex;flex-direction:column;
   backdrop-filter:blur(20px);
@@ -197,14 +214,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200}
 .card:nth-child(3){animation:card-rise 0.7s 0.6s ease both}
 @keyframes card-rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
 .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--accent-color),transparent);opacity:0;transition:opacity 0.3s;z-index:2}
-.card:hover,.card:focus-visible{transform:translateY(-8px) scale(1.01);border-color:rgba(167,139,250,0.5);box-shadow:0 30px 80px rgba(0,0,0,0.6),0 0 40px rgba(109,40,217,0.2),inset 0 1px 0 rgba(255,255,255,0.05)}
+.card:hover,.card:focus-visible{transform:translateY(-10px) scale(1.012);border-color:rgba(167,139,250,0.5);box-shadow:0 34px 90px rgba(0,0,0,0.6),0 0 44px rgba(109,40,217,0.22),inset 0 1px 0 rgba(255,255,255,0.05)}
 .card:hover::before,.card:focus-visible::before{opacity:1}
 .card-glow{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 50% 0%,var(--glow-color),transparent 60%);opacity:0;transition:opacity 0.4s}
 .card:hover .card-glow,.card:focus-visible .card-glow{opacity:1}
 
 /* IMAGE BLOCK */
 .card-img{
-  position:relative;height:210px;overflow:hidden;flex-shrink:0;
+  position:relative;height:200px;overflow:hidden;flex-shrink:0;
   border-bottom:1px solid rgba(139,92,246,0.2);
   background:#060b1a;
 }
@@ -215,7 +232,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200}
   transition:transform 0.6s ease,filter 0.4s;
   filter:brightness(0.88) saturate(0.95);
 }
-.card:hover .card-img img{transform:scale(1.04);filter:brightness(1) saturate(1.1)}
+.card:hover .card-img img{transform:scale(1.045);filter:brightness(1) saturate(1.1)}
 
 /* PLACEHOLDER — shown when image is missing */
 .card-img-placeholder{
@@ -252,13 +269,27 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200}
 .card-num-badge{font-family:'Orbitron',monospace;font-size:10px;color:rgba(167,139,250,0.5);letter-spacing:0.1em}
 
 /* CARD BODY */
-.card-body{padding:22px 22px 26px;position:relative;z-index:5;flex:1;display:flex;flex-direction:column}
-.card-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card-body{padding:22px 22px 24px;position:relative;z-index:5;flex:1;display:flex;flex-direction:column}
+.card-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:13px}
 .card-icon-wrap{width:44px;height:44px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;border:1px solid rgba(139,92,246,0.2);background:rgba(109,40,217,0.12)}
-.card-title{font-family:'Orbitron',monospace;font-size:15px;font-weight:700;color:#f1f5f9;letter-spacing:0.02em;line-height:1.2;margin-top:4px}
-.card-title small{display:block;font-size:10px;font-weight:400;color:#64748b;letter-spacing:0.1em;margin-top:2px;font-family:'Inter',sans-serif}
-.card-desc{font-size:13px;color:#94a3b8;line-height:1.7;margin-bottom:16px;flex:1}
-.card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px}
+.card-title{font-family:'Orbitron',monospace;font-size:15px;font-weight:700;color:#f1f5f9;letter-spacing:0.02em;line-height:1.25;margin-top:4px}
+.card-title small{display:block;font-size:10px;font-weight:400;color:#64748b;letter-spacing:0.1em;margin-top:3px;font-family:'Inter',sans-serif}
+.card-desc{font-size:13px;color:#94a3b8;line-height:1.75;margin-bottom:14px}
+
+/* META ROW: users / status / usage */
+.card-meta{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  padding:12px;margin-bottom:14px;
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(139,92,246,0.12);border-radius:10px;
+}
+.meta-block{display:flex;flex-direction:column;gap:4px}
+.meta-label{font-size:8.5px;letter-spacing:0.14em;text-transform:uppercase;color:#475569;font-family:'Orbitron',monospace}
+.meta-value{font-size:11.5px;color:#cbd5e1;line-height:1.5}
+.meta-value.status-live{color:#4ade80;display:flex;align-items:center;gap:5px}
+.meta-value.status-live::before{content:'';width:5px;height:5px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80}
+
+.card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:18px}
 .tag{font-size:9px;letter-spacing:0.08em;padding:3px 9px;border-radius:4px;border:1px solid rgba(139,92,246,0.25);color:#a78bfa;background:rgba(109,40,217,0.1);font-family:'Orbitron',monospace}
 
 /* CTA */
@@ -268,26 +299,29 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200}
 .cta-arrow{width:30px;height:30px;border-radius:8px;background:rgba(124,58,237,0.3);display:flex;align-items:center;justify-content:center;transition:background 0.2s,transform 0.2s;color:#a78bfa;font-size:15px}
 .card:hover .cta-arrow,.card:focus-visible .cta-arrow{background:rgba(124,58,237,0.6);transform:translate(2px,-2px)}
 
+/* SYSTEM LINKS STRIP (below cards, quiet secondary nav to overview/docs) */
+.deep-links{max-width:1200px;margin:56px auto 0;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.deep-link{
+  display:flex;align-items:center;gap:9px;padding:12px 20px;border-radius:10px;
+  border:1px solid rgba(139,92,246,0.2);background:rgba(255,255,255,0.02);
+  color:#94a3b8;text-decoration:none;font-size:12px;letter-spacing:0.03em;
+  transition:border-color 0.25s,color 0.25s,background 0.25s,transform 0.25s;
+}
+.deep-link:hover,.deep-link:focus-visible{color:#c4b5fd;border-color:rgba(167,139,250,0.5);background:rgba(124,58,237,0.08);transform:translateY(-2px)}
+.deep-link-icon{font-size:14px}
+
 /* FOOTER */
-footer{position:relative;z-index:10;border-top:1px solid rgba(139,92,246,0.15);padding:40px 24px;text-align:center}
-.footer-logo{font-family:'Orbitron',monospace;font-size:13px;letter-spacing:0.2em;color:#7c3aed;margin-bottom:10px}
-footer p{font-size:12px;color:#475569}
-footer span{color:#a78bfa}
+footer{position:relative;z-index:10;border-top:1px solid rgba(139,92,246,0.15);padding:44px 24px 36px;text-align:center}
+.footer-logo{font-family:'Orbitron',monospace;font-size:13px;letter-spacing:0.2em;color:#7c3aed;margin-bottom:14px}
+.footer-org{font-size:13px;color:#cbd5e1;margin-bottom:6px}
+.footer-org span{color:#a78bfa;font-weight:500}
+.footer-meta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.footer-meta span{font-size:10px;color:#475569;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border:1px solid rgba(139,92,246,0.15);border-radius:6px}
+footer p.credit{font-size:11px;color:#3f4c63;margin-top:18px}
+footer p.credit b{color:#64748b;font-weight:500}
 
 @keyframes fadein{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}}
-
-.nav-links { display:flex; gap:16px; margin-left:16px; }
-.nav-link {
-  font-size:11px; color:#94a3b8; text-decoration:none;
-  letter-spacing:0.05em; padding:4px 0;
-  border-bottom:1px solid transparent;
-  transition:color 0.2s, border-color 0.2s;
-  white-space:nowrap;
-}
-.nav-link:hover { color:#a78bfa; border-bottom-color:#a78bfa; }
-@media(max-width:768px) { .nav-links { display:none; } }
-
 </style>
 </head>
 <body>
@@ -309,27 +343,26 @@ footer span{color:#a78bfa}
       <img src="logo.png" alt="Logo" style="width:32px;height:32px;object-fit:contain;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%)"/>
       SCHOOL MANAGEMENT HUB
     </div>
-  <div class="nav-right">
-    <div class="nav-links">
-      <a href="#card-1" class="nav-link">School Website</a>
-      <a href="#card-2" class="nav-link">Stock Management</a>
-      <a href="#card-3" class="nav-link">Class Observations</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#projects" class="nav-link is-page">Applications</a>
+        <a href="system-overview.html" class="nav-link">System Overview</a>
+        <a href="documentation.html" class="nav-link">Documentation</a>
+      </div>
+      <div class="nav-status">
+        <div class="status-dot"></div>
+        <span class="nav-status-text">ALL SYSTEMS OPERATIONAL</span>
+      </div>
     </div>
-    <div class="nav-status">
-      <div class="status-dot"></div>
-      <span class="nav-status-text">ALL SYSTEMS OPERATIONAL</span>
-    </div>
-  </div>
   </div>
 </nav>
 
 <section class="hero">
-  <div class="hero-tag">Darshni's </div>
+  <div class="hero-tag">Integrated School Management System</div>
   <h1 class="hero-title">
     <span class="line1 glitch" data-text="SCHOOL MANAGEMENT HUB">SCHOOL MANAGEMENT HUB</span>
-    <span class="line2"></span>
   </h1>
-  <p class="hero-sub">Three powerful applications. One unified digital ecosystem built entirely for Kamala Niketan Montessori School.</p>
+  <p class="hero-sub">Three independent, production-ready applications built for Kamala Niketan Montessori School — unified behind a single point of entry.</p>
   <div class="counter-strip">
     <div class="counter-item"><div class="counter-num">3</div><div class="counter-label">Applications</div></div>
     <div class="counter-item"><div class="counter-num">100%</div><div class="counter-label">Uptime</div></div>
@@ -348,6 +381,7 @@ footer span{color:#a78bfa}
     <h2>DEPLOYED SYSTEMS</h2>
     <div class="section-line"></div>
   </div>
+  <p class="section-sub">Each module is an independent deployment with its own authentication and data store — reach the one you need in a single click.</p>
   <div class="cards">
 
     <!-- CARD 1 -->
@@ -373,12 +407,30 @@ footer span{color:#a78bfa}
         <div class="card-header">
           <div class="card-icon-wrap">📈</div>
           <div>
-            <div class="card-title">KNMS Student Progress Tracker<small>PROGRESS TRACKER</small></div>
+            <div class="card-title">Student Progress Tracker<small>PROGRESS TRACKER</small></div>
           </div>
         </div>
-        <p class="card-desc">Centralized portal for tracking, monitoring, and managing the academic progress, performance, and overall learning journey of students.</p>
+        <p class="card-desc">Tracks student developmental progress against the Montessori curriculum, with AI-assisted report card generation.</p>
+        <div class="card-meta">
+          <div class="meta-block">
+            <span class="meta-label">Primary Users</span>
+            <span class="meta-value">Teachers, Admins</span>
+          </div>
+          <div class="meta-block">
+            <span class="meta-label">Status</span>
+            <span class="meta-value status-live">Production</span>
+          </div>
+          <div class="meta-block">
+            <span class="meta-label">Est. Usage</span>
+            <span class="meta-value">Daily · per class</span>
+          </div>
+          <div class="meta-block">
+            <span class="meta-label">Module</span>
+            <span class="meta-value">#01 Progress</span>
+          </div>
+        </div>
         <div class="card-tags">
-          <span class="tag">Vercel</span><span class="tag">React.js</span><span class="tag">Supabase - PostgreSQL</span>
+          <span class="tag">Vercel</span><span class="tag">React.js</span><span class="tag">Supabase · PostgreSQL</span>
         </div>
         <div class="card-cta"><span class="cta-text">Launch Application</span><div class="cta-arrow">↗</div></div>
       </div>
@@ -407,10 +459,28 @@ footer span{color:#a78bfa}
         <div class="card-header">
           <div class="card-icon-wrap">📦</div>
           <div>
-            <div class="card-title">KNMS Stock Management System<small>INVENTORY SYSTEM</small></div>
+            <div class="card-title">Materials Stock Management<small>INVENTORY SYSTEM</small></div>
           </div>
         </div>
-        <p class="card-desc">Internal inventory management system for tracking and controlling school stock with real-time updates, role-based access, and streamlined inventory operations across departments.</p>
+        <p class="card-desc">Tracks and controls Montessori classroom materials across every class, with real-time updates and role-based access.</p>
+        <div class="card-meta">
+          <div class="meta-block">
+            <span class="meta-label">Primary Users</span>
+            <span class="meta-value">Teachers, Admins</span>
+          </div>
+          <div class="meta-block">
+            <span class="meta-label">Status</span>
+            <span class="meta-value status-live">Production</span>
+          </div>
+          <div class="meta-block">
+            <span class="meta-label">Est. Usage</span>
+            <span class="meta-value">Weekly · per class</span>
+          </div>
+          <div class="meta-block">
+            <span class="meta-label">Module</span>
+            <span class="meta-value">#02 Materials</span>
+          </div>
+        </div>
         <div class="card-tags">
           <span class="tag">Realtime</span><span class="tag">React.js</span><span class="tag">Firebase</span>
         </div>
@@ -441,10 +511,28 @@ footer span{color:#a78bfa}
         <div class="card-header">
           <div class="card-icon-wrap">📋</div>
           <div>
-            <div class="card-title">KNMS Class Observations<small>ACADEMIC QUALITY</small></div>
+            <div class="card-title">Class Observation Portal<small>ACADEMIC QUALITY</small></div>
           </div>
         </div>
-        <p class="card-desc">Structured system for recording and reviewing classroom observations with AI generated reports supporting teachers and academic standards.</p>
+        <p class="card-desc">Records and reviews classroom observations with AI-generated reports supporting teachers and academic standards.</p>
+        <div class="card-meta">
+          <div class="meta-block">
+            <span class="meta-label">Primary Users</span>
+            <span class="meta-value">Admins, Teachers</span>
+          </div>
+          <div class="meta-block">
+            <span class="meta-label">Status</span>
+            <span class="meta-value status-live">Production</span>
+          </div>
+          <div class="meta-block">
+            <span class="meta-label">Est. Usage</span>
+            <span class="meta-value">Termly · per class</span>
+          </div>
+          <div class="meta-block">
+            <span class="meta-label">Module</span>
+            <span class="meta-value">#03 Observation</span>
+          </div>
+        </div>
         <div class="card-tags">
           <span class="tag">EdTech</span><span class="tag">React.js</span><span class="tag">Firebase</span>
         </div>
@@ -453,11 +541,23 @@ footer span{color:#a78bfa}
     </a>
 
   </div>
+
+  <div class="deep-links">
+    <a class="deep-link" href="system-overview.html"><span class="deep-link-icon">🗺️</span> System Overview — architecture & roadmap</a>
+    <a class="deep-link" href="documentation.html"><span class="deep-link-icon">📄</span> Documentation — for evaluators & developers</a>
+  </div>
 </section>
 
 <footer>
   <div class="footer-logo">// SCHOOL MANAGEMENT HUB</div>
-  <p>Built by Darshni S for <span>Kamala Niketan School</span> - All systems live &amp; running.</p>
+  <p class="footer-org">Integrated Montessori School Management System</p>
+  <p class="footer-org">Developed for <span>Kamala Niketan Montessori School</span></p>
+  <div class="footer-meta">
+    <span>Product Development Project</span>
+    <span>Version 1.0</span>
+    <span>Production Build</span>
+  </div>
+  <p class="credit">Built by <b>Darshni S</b> for Kamala Niketan Montessori School — all systems live &amp; running.</p>
 </footer>
 
 <script>
