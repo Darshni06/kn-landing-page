@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Documentation — School Management Hub</title>
-<meta name="description" content="Technical documentation for the Integrated Montessori School Management System — product summary, architecture, module breakdown, and deployment strategy."/>
+<title>Documentation - School Management Hub</title>
+<meta name="description" content="Technical documentation for the Integrated Montessori School Management System - product summary, architecture, module breakdown, and deployment strategy."/>
 <link rel="icon" type="image/png" href="logo.png"/>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
@@ -169,7 +169,7 @@ footer span{color:#a78bfa}
       <h2 data-num="01">Product Summary</h2>
       <div class="section-rule"></div>
       <div class="doc-card">
-        <p>The Integrated Montessori School Management System is a suite of three independent, production-deployed web applications developed for Kamala Niketan Montessori School, unified by a single navigational entry point — the School Management Hub.</p>
+        <p>The Integrated Montessori School Management System is a suite of three independent, production-deployed web applications developed for Kamala Niketan Montessori School, unified by a single navigational entry point - the School Management Hub.</p>
         <p>The three applications are the <strong>Student Progress Tracker</strong>, the <strong>Materials Stock Management</strong> system, and the <strong>Class Observation Portal</strong>. Each replaces a specific manual, spreadsheet-based process that previously required staff to maintain data by hand across shared files.</p>
       </div>
     </section>
@@ -180,7 +180,7 @@ footer span{color:#a78bfa}
       <div class="doc-card">
         <p>Development began with direct conversations with school coordinators to understand where manual processes were creating the most friction. Rather than building all three systems simultaneously, each module was built, tested, and refined in its own phase.</p>
         <p>The Student Progress Tracker was developed first, focused on replacing manual skill-rating and report card creation with a structured, curriculum-aligned workflow and AI-assisted narrative generation. The Materials Stock Management system followed, addressing inventory tracking across nine classrooms. The Class Observation Portal came last, digitizing classroom observation records and pairing them with AI-generated reports.</p>
-        <p>Once all three were stable in production, the School Management Hub was built as an integration layer — giving staff one place to start from, without merging the underlying systems.</p>
+        <p>Once all three were stable in production, the School Management Hub was built as an integration layer - giving staff one place to start from, without merging the underlying systems.</p>
       </div>
     </section>
 
@@ -188,7 +188,7 @@ footer span{color:#a78bfa}
       <h2 data-num="03">Architecture</h2>
       <div class="section-rule"></div>
       <div class="doc-card">
-        <p>The system follows a <strong>hub-and-spoke</strong> model rather than a monolithic architecture. The Hub is a static, framework-light landing site that links out to each module's independently deployed URL — it holds no session state, shared database, or shared API layer.</p>
+        <p>The system follows a <strong>hub-and-spoke</strong> model rather than a monolithic architecture. The Hub is a static, framework-light landing site that links out to each module's independently deployed URL - it holds no session state, shared database, or shared API layer.</p>
         <p>Each module is a complete, self-contained application with its own frontend, backend services, authentication, and data store. This means any module can be redeployed, scaled, or even rebuilt from scratch without any coordination with the other two.</p>
         <p>See the <strong>System Overview</strong> page for a visual diagram of this structure.</p>
       </div>
@@ -274,7 +274,7 @@ footer span{color:#a78bfa}
 
 <footer>
   <div class="footer-logo">// SCHOOL MANAGEMENT HUB</div>
-  <p>Built by Darshni S for <span>Kamala Niketan School</span> — all systems live &amp; running.</p>
+  <p>Built by Darshni S for <span>Kamala Niketan School</span> - all systems live &amp; running.</p>
 </footer>
 
 <script>
